@@ -2,12 +2,16 @@ import google from '../assets/google.png'
 import {useState} from 'react';
 import '../Styles/App.css'
 import { Link } from 'react-router-dom'
+import background from '../assets/background.png'
 function Signup(){
     const [username, setUserName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     return(
-    <form>
+    <form className="signup-form">
+        <div className= "Background">
+            <img className="background-image" src={background} alt="background" />
+        </div>
         <div className="Signup-container">
             <div className="heading1">SIGN UP</div>
             <div className="Sign-in-with-button">

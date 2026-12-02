@@ -6,7 +6,8 @@ import About from './Pages/About'
 import Contact from './Pages/Contact'
 import NavBar from './Components/Navbar'
 import SignUp from './Pages/SignUp.jsx'
-
+import ForgotPass from './Pages/ForgotPass.jsx'
+import NewPass from './Pages/NewPass.jsx'
 function App() {
   return (
     <>
@@ -17,6 +18,8 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element= {<Contact />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/forgot" element={<ForgotPass />} />
+        <Route path="/newpass" element={<NewPass />} />
       </Routes>
     </>
   )
