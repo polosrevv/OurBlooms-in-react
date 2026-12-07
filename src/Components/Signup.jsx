@@ -23,24 +23,34 @@ function Signup(){
         }
 
         setIsSubmitting(true)
+        try {
             const { data, error } = await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-                data: { username },
-                emailRedirectTo: window.location.origin,
-            },
-        })
+                email,
+                password,
+                options: {
+                    data: { username },
+                    emailRedirectTo: window.location.origin,
+                },
+            })
 
             if (error) {
                 setMessage(error.message)
                 return
             }
 
-            setMessage('Sign-up successful. ')
-
+            setMessage(data.session
+                ? 'Account created and signed in.'
+                : 'Check your email and confirm your address to finish creating your account.')
+        } catch (error) {
+            if (error instanceof Error) {
+                setMessage(error.message)
+                return
+            }
+            throw error
+        } finally {
             setIsSubmitting(false)
         }
+    }
 
     return(
     <form className="signup-form" onSubmit={handleSubmit}>

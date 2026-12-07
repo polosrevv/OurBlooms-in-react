@@ -19,6 +19,7 @@ nav .name {
     color:black;
     list-style: none;
 }
+/*usually when a link is stubborn I brute force it like this */
 nav .name a,
 nav .name a:visited,
 nav .name a:hover,
@@ -29,7 +30,6 @@ nav .name a:focus-visible {
     letter-spacing: -0.5px;
     text-decoration: none;
 }
-
 .nav-links {
     display: flex;
     align-items: center;

@@ -368,6 +368,7 @@ img.Big-flower-image {
     padding: 10px 48px;
     border-radius: 10px;
     background-color: #fff;
+    color: #24231f;
     border: 1px solid #ccc;
     cursor: pointer;
 }
@@ -428,6 +429,8 @@ img.Big-flower-image {
     border:none;
     border-bottom:1px solid black;
     font: inherit;
+    color: #24231f;
+    caret-color: #24231f;
     background-color: transparent;
 }
 
