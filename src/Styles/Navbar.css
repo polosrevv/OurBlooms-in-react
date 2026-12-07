@@ -2,6 +2,7 @@
 /* 11/13/2026 */
 nav {
     position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
