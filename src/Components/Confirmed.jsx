@@ -6,11 +6,11 @@ function Confirmed() {
     const confirmationFailed = new URLSearchParams(window.location.search).has('error')
 
     return (
-        <main className="signup-form">
+        <div className="signup-form">
             <div className="Background" aria-hidden="true">
                 <img className="background-image" src={background} alt="" />
             </div>
-            <section className="Signup-container">
+            <div className="Signup-container">
                 <h1 className="heading1">
                     {confirmationFailed ? 'Confirmation link expired' : 'Email confirmed'}
                 </h1>
@@ -22,8 +22,8 @@ function Confirmed() {
                 <Link className="About-us" to="/">
                     Return to home
                 </Link>
-            </section>
-        </main>
+            </div>
+        </div>
     )
 }
 

@@ -38,6 +38,11 @@ function Signup(){
                 return
             }
 
+            if (!data.user) {
+                setMessage('Supabase did not return a new user. Check the configured Supabase project and Auth logs.')
+                return
+            }
+
             setMessage(data.session
                 ? 'Account created and signed in.'
                 : 'Check your email and confirm your address to finish creating your account.')
