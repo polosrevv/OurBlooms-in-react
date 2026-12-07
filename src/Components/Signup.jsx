@@ -29,7 +29,7 @@ function Signup(){
                 password,
                 options: {
                     data: { username },
-                    emailRedirectTo: window.location.origin,
+                    emailRedirectTo: `${window.location.origin}/confirmed`,
                 },
             })
 
