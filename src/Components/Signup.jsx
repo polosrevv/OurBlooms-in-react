@@ -23,25 +23,24 @@ function Signup(){
         }
 
         setIsSubmitting(true)
-        try {
-            const { error } = await supabase.auth.signUp({
-                email,
-                password,
-                options: { data: { username } },
-            })
+            const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                data: { username },
+                emailRedirectTo: window.location.origin,
+            },
+        })
 
             if (error) {
                 setMessage(error.message)
                 return
             }
 
-            setMessage('Sign-up successful. Check your email if confirmation is enabled.')
-        } catch {
-            setMessage('There was an error with the database connection. Please try again later.')
-        } finally {
+            setMessage('Sign-up successful. ')
+
             setIsSubmitting(false)
         }
-    }
 
     return(
     <form className="signup-form" onSubmit={handleSubmit}>
@@ -70,7 +69,7 @@ function Signup(){
                         placeholder="PASSWORD" minLength={6} required />
                 </div>
                 <button className="About-us" type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? 'CREATING ACCOUNT...' : 'SUBMIT'}
+                    SUBMIT
                 </button>
                 {message && <div className="paragraph1" role="status">{message}</div>}
                 <div className="paragraph1">Already have an account? <Link to="/login">Log in</Link></div>
@@ -79,4 +78,5 @@ function Signup(){
     </form>
     )
 }
+
 export default Signup

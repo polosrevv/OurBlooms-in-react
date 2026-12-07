@@ -1,4 +1,4 @@
-import ForgotPassword from '../Components/forgot.jsx'
+import ForgotPassword from '../Components/ForgotPassword.jsx'
 
 function ForgotPass() {
     return <ForgotPassword />
