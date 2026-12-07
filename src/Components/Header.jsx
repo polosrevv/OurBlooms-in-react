@@ -1,7 +1,7 @@
 // Steven Gonell
 // 11/13/2026
 import headerImage from '../assets/Header.png'
-import blueFlower from '../assets/BlueFlower.png'
+import blueFlower from '../assets/blueFlower.png'
 import useScreenSize from '../Hooks/useScreenSize'
 function Header() {
     const width = useScreenSize()
