@@ -9,6 +9,7 @@ import SignUp from './Pages/SignUp.jsx'
 import ForgotPass from './Pages/ForgotPass.jsx'
 import NewPass from './Pages/NewPass.jsx'
 import EmailConfirmed from './Pages/EmailConfirmed.jsx'
+import Login from './Pages/Login.jsx'
 function App() {
   const { search } = useLocation()
   const emailConfirmed = new URLSearchParams(search).get('email-confirmed') === 'true'
@@ -25,6 +26,7 @@ function App() {
         <Route path="/forgot" element={<ForgotPass />} />
         <Route path="/newpass" element={<NewPass />} />
         <Route path="/confirmed" element={<EmailConfirmed />} />
+        <Route path = "/login" element={<Login />} />
       </Routes>
     </>
   )
