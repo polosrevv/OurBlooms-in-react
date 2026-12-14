@@ -10,10 +10,13 @@ import ForgotPass from './Pages/ForgotPass.jsx'
 import NewPass from './Pages/NewPass.jsx'
 import EmailConfirmed from './Pages/EmailConfirmed.jsx'
 import Login from './Pages/Login.jsx'
+import Account from './Components/Account.jsx'
+import Cart from './Components/Cart.jsx'
+import Checkout from './Pages/Checkout.jsx'
+import OrderConfirmation from './Pages/OrderConfirmation.jsx'
 function App() {
   const { search } = useLocation()
   const emailConfirmed = new URLSearchParams(search).get('email-confirmed') === 'true'
-
   return (
     <>
       <NavBar />
@@ -27,6 +30,10 @@ function App() {
         <Route path="/newpass" element={<NewPass />} />
         <Route path="/confirmed" element={<EmailConfirmed />} />
         <Route path = "/login" element={<Login />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-confirmation/:id" element={<OrderConfirmation />} />
       </Routes>
     </>
   )

@@ -11,7 +11,6 @@ function Navbar() {
     const screenWidth = useScreenSize()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const isMobile = screenWidth < 768
-
     return (
         <nav>
             <h1 className="name"><NavLink to="/">Jannat</NavLink></h1>
@@ -21,7 +20,8 @@ function Navbar() {
                     <li className="menu-item"><NavLink to="/menu" onClick={() => setIsMenuOpen(false)}>MENU</NavLink></li>
                     <li className="menu-item"><NavLink to="/about" onClick={() => setIsMenuOpen(false)}>ABOUT</NavLink></li>
                     <li className="menu-item"><NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>CONTACT</NavLink></li>
-                    <li className="menu-item"><NavLink to="/signup" onClick={() => setIsMenuOpen(false)}><img src={account} alt="profile" /></NavLink></li>
+                    <li className="menu-item"><NavLink to="/cart" onClick={() => setIsMenuOpen(false)}>CART</NavLink></li>
+                    <li className="menu-item"><NavLink to="/account" onClick={() => setIsMenuOpen(false)}><img src={account} alt="Account" /></NavLink></li>
                 </ul>
             )}
             <hr></hr>

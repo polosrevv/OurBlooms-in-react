@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import '../Styles/App.css'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../database/supabase.js'
 
 
@@ -10,9 +10,10 @@ function LogIn() {
     const [message, setMessage] = useState('')
     const [isSubmitting, setIsSubmitting] = useState(false)
     const navigate = useNavigate()
+    const location = useLocation()
 
     async function handleSubmit(event) {
-        event.preventDefault()
+        event.preventDefault() // Prevent the default form submission behavior like reloading the page
         setMessage('')
 
         if (!supabase) {
@@ -32,7 +33,7 @@ function LogIn() {
                 return
             }
 
-            navigate('/')
+            navigate(location.state?.from || '/account', { replace: true })
         } catch (error) {
             setMessage(error instanceof Error ? error.message : 'Could not log in. Please try again.')
         } finally {
@@ -52,7 +53,6 @@ function LogIn() {
                             value={email}
                             onChange={(event) => setEmail(event.target.value)}
                             placeholder="EMAIL"
-                            autoComplete="email"
                             required
                         />
                         <input
@@ -62,6 +62,7 @@ function LogIn() {
                             onChange={(event) => setPassword(event.target.value)}
                             placeholder="PASSWORD"
                             autoComplete="current-password"
+                            minLength="8"
                             required
                         />
                     </div>

@@ -15,9 +15,7 @@ function Confirmed() {
                     {confirmationFailed ? 'Confirmation link expired' : 'Email confirmed'}
                 </h1>
                 <p className="paragraph1">
-                    {confirmationFailed
-                        ? 'This confirmation link is invalid or expired. Please sign up again to get a new link.'
-                        : 'Your email is confirmed. Your account is ready.'}
+                    {confirmationFailed ? 'This confirmation link is invalid or expired. Please sign up again to get a new link.' : 'Your email is confirmed. Your account is ready.'}
                 </p>
                 <Link className="About-us" to="/">
                     Return to home

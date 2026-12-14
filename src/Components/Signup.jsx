@@ -84,7 +84,7 @@ function Signup(){
 
             if (data.session) {
                 setMessage('Account created and signed in.')
-                navigate('/')
+                navigate('/account')
                 return
             }
 

@@ -2,32 +2,17 @@
 //11/16/2026
 // If your wondering why this one has actual code inside of it its because I was dumb as a rock during class and didn't split this into several jsx files and while I did make the repeated code in jsx, the differents div's should've been jsx files and I am aware
 
+import { useEffect, useState } from 'react'
 import SeasonalArrangements from '../Components/Seasonal_Arrangement'
 import Services from '../Components/Services'
-import DawnBloom from '../assets/Dawn_Bloom.png'
-import Solstice from '../assets/Solstice.png'
-import WhisperGreen from '../assets/Whisper.png'
-import Clarity from '../assets/Clarity.png'
 import CallToArms from '../Components/CallToArms'
-import River from '../assets/River.png'
-import Ember from '../assets/Ember.png'
-import Skyline from '../assets/Skyline.png'
 import flowers from '../assets/flowers.png'
 import FloralAlt from '../assets/FloralAlt.png'
 import nativePlants from '../assets/nativePlants.png'
+import { useCart } from '../Context/CartContext.js'
+import { getProductImage, getProducts } from '../services/products.js'
 import '../Styles/App.css'
 import '../Styles/Navbar.css'
-const SeasonalArrangementsData = [
-  { name: "DAWN BLOOM", price: 55, image: DawnBloom },
-  { name: "SOLSTICE STEMS", price: 30, image: Solstice },
-  { name: "Whisper Green", price: 30, image: WhisperGreen },
-  { name: "Clarity Petals", price: 30, image: Clarity },
-  { name: "River Blooms", price: 30, image: River },
-  { name: "MOONLIGHT MEADOW", price: 120, image: Solstice },
-  { name: "Ember Stems", price: 55, image: Ember },
-  { name: "Skyline Petals", price: 75, image: Skyline },
-  { name: "STILL WATERS", price: 250, image: flowers }
-];
 
 const ServicesData = [
   {
@@ -47,6 +32,36 @@ const ServicesData = [
   }
 ];
 function Menu() {
+  const { addToCart } = useCart()
+  const [products, setProducts] = useState([])
+  const [productsLoading, setProductsLoading] = useState(true)
+  const [productsError, setProductsError] = useState('')
+  const [cartMessage, setCartMessage] = useState('')
+
+  useEffect(() => {
+    let isMounted = true
+    getProducts()
+      .then((loadedProducts) => {
+        if (isMounted) setProducts(loadedProducts)
+      })
+      .catch((error) => {
+        if (isMounted) {
+          const detail = error?.message || error?.details || error?.hint || String(error)
+          setProductsError(`Could not load arrangements. ${detail}`)
+        }
+      })
+      .finally(() => {
+        if (isMounted) setProductsLoading(false)
+      })
+
+    return () => { isMounted = false }
+  }, [])
+
+  function handleAddToCart(product, image) {
+    addToCart({ ...product, image })
+    setCartMessage(`${product.name} added to your cart.`)
+  }
+
   return (
     <div className="menu">
       <div className="menu-header">
@@ -59,16 +74,17 @@ function Menu() {
         </div>
 
         <div className="seasonal-arrangements">
-          {/* Pulling seasonal arrangement's data from the SeasonalArrangementsData array and mapping it to the SeasonalArrangements component */}
-          {SeasonalArrangementsData.map((SeasonalArrangementData, index) => (
-            <SeasonalArrangements
-              key={index}
-              name={SeasonalArrangementData.name}
-              price={SeasonalArrangementData.price}
-              image={SeasonalArrangementData.image}
-            />
-          ))}
+          {productsLoading && <p className="shop-feedback">Loading arrangements…</p>}
+          {productsError && <p className="shop-error" role="alert">{productsError}</p>}
+          {!productsLoading && !productsError && products.length === 0 && (
+            <p className="shop-feedback">No arrangements are in Supabase yet. Apply the shop migration to create and seed the products table.</p>
+          )}
+          {products.map((product) => {
+            const image = getProductImage(product.image_path)
+            return <SeasonalArrangements key={product.id} product={product} image={image} onAddToCart={handleAddToCart} />
+          })}
         </div>
+        {cartMessage && <p className="shop-feedback" role="status">{cartMessage}</p>}
       </div>
     <hr></hr>
       <div className="services-section">
