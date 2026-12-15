@@ -65,31 +65,31 @@ function Checkout() {
             <div className="checkout-layout">
                 <form className="checkout-form" onSubmit={handleSubmit}>
                     <h2 className="heading3">Your information</h2>
-                    <label>
-                        Full name
-                        <input name="name" autoComplete="name" value={customer.name || user.user_metadata?.username || ''} onChange={updateCustomer} required />
-                    </label>
-                    <label>
-                        Email
-                        <input type="email" value={user.email ?? ''} autoComplete="email" readOnly />
-                    </label>
-                    <label>
-                        Phone
-                        <input name="phone" type="tel" autoComplete="tel" value={customer.phone} onChange={updateCustomer} required />
-                    </label>
-                    <label>
-                        Street address
-                        <input name="address" autoComplete="street-address" value={customer.address} onChange={updateCustomer} required />
-                    </label>
+                    <div>
+                        <label htmlFor="name">Full name</label>
+                        <input id="name" name="name" autoComplete="name" value={customer.name || user.user_metadata?.username || ''} onChange={updateCustomer} required />
+                    </div>
+                    <div>
+                        <label htmlFor="email">Email</label>
+                        <input id="email" type="email" value={user.email ?? ''} autoComplete="email" readOnly />
+                    </div>
+                    <div>
+                        <label htmlFor="phone">Phone</label>
+                        <input id="phone" name="phone" type="tel" autoComplete="tel" value={customer.phone} onChange={updateCustomer} required />
+                    </div>
+                    <div>
+                        <label htmlFor="address">Street address</label>
+                        <input id="address"  name="address" autoComplete="street-address" value={customer.address} onChange={updateCustomer} required />
+                    </div>
                     <div className="checkout-address-row">
-                        <label>
-                            City
-                            <input name="city" autoComplete="address-level2" value={customer.city} onChange={updateCustomer} required />
-                        </label>
-                        <label>
-                            Postal code
-                            <input name="postalCode" autoComplete="postal-code" value={customer.postalCode} onChange={updateCustomer} required />
-                        </label>
+                        <div>
+                            <label htmlFor="city">City</label>
+                            <input id="city" name="city" autoComplete="address-level2" value={customer.city} onChange={updateCustomer} required />
+                        </div>
+                        <div>
+                            <label htmlFor="postalCode">Postal code</label>
+                            <input id="postalCode" name="postalCode" autoComplete="postal-code" value={customer.postalCode} onChange={updateCustomer} required />
+                        </div>
                     </div>
                     {message && <p className="shop-error" role="alert">{message}</p>}
                     <button className="shop-button" type="submit" disabled={isSubmitting}>
@@ -97,7 +97,7 @@ function Checkout() {
                     </button>
                     <p className="checkout-note">This demo records your order only; no payment is collected.</p>
                 </form>
-                <aside className="order-summary">
+                <div className="order-summary">
                     <h2 className="heading3">Order summary</h2>
                     {items.map((item) => (
                         <div className="summary-line" key={item.id}>
@@ -106,7 +106,7 @@ function Checkout() {
                         </div>
                     ))}
                     <div className="summary-total"><span>Subtotal</span><strong>${subtotal.toFixed(2)}</strong></div>
-                </aside>
+                </div>
             </div>
         </main>
     )
